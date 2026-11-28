@@ -15,17 +15,11 @@ jobs:
           ls -ltr
           hostname
 
-      - name: Step-2 - Checkout
-        uses: actions/checkout@v6.1.0 # Note: v7 is also available
+      - name: Step-2 Checkout
+        uses: actions/checkout@v6.1.0
 
-      - name: Step-3
+			- name: Step-3
         run: |
-          echo 'pwd' >> myartifact.txt
-          ls -ltr
-          hostname
-          
-      - name: Upload Single file
-        uses: actions/upload-artifact@v7
-        with:
-          name: sigle_file
-          path: ./myartifact.txt
+				  pwd
+				 	ls -ltr
+				 	hostname
