@@ -8,6 +8,11 @@ on:
   pull_request:
      branches:
        - main
+env:
+  ENV_TYPE: DEV
+  APP_USER: thinknyx
+  APP_PORT: 80
+  
 
 jobs:
   job1:
@@ -52,13 +57,10 @@ jobs:
         with:
          name: single_file
 
-      - name: Checking current directory past download
-        run:
-          pwd
-          ls -ltr
-
-      - name: Step for PR Demos
-        run: exit 0
+      - name: Referring Environment Variables
+        run: |
+          echo "[INFO] Running Deployment for $ENV_TYPE with user $APP_USER."
+          echo "[INFO] Once deployment application is accessible on port $APP_PORT."
 
          
       
